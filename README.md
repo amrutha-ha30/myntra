@@ -1,6 +1,6 @@
 # FitTogether
 
-A Myntra-inspired clothing storefront built with Next.js, TypeScript, and PostgreSQL. It focuses on putting together full outfits inside a budget, estimating garment sizes from measurements instead of guessing, coordinating group looks with friends or family, and previewing outfits on a photo.
+A Myntra is -inspired clothing storefront built with Next.js, TypeScript, and PostgreSQL. It focuses on putting together full outfits inside a budget, estimating garment sizes from measurements instead of guessing, coordinating group looks with friends or family, and previewing outfits on a photos.
 
 ## Screenshots
 
@@ -109,7 +109,7 @@ npm run test:e2e          # Playwright tests
 - The fit advisor uses synthetic garment ease values and height/weight reference tables for the demo. Confidence numbers are not real-world probability predictions.
 - Checkout is mocked: no card details are collected, shipping is free, and fit feedback is available immediately after placing an order.
 - Rate limiting in `src/lib/rate-limit.ts` is stored in memory, which only works for a single process.
-- Virtual try-on calls free public Hugging Face ZeroGPU Spaces, so response times and daily limits depend on those Spaces.
+- Virtual try-on calls free public Hugging Face ZeroGPU Spaces, so response times and daily limits depend on those Spacess.
 
 ## Other docs
 
