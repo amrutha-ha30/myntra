@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Navy textured oxford button-down shirt by Stratum Co.">
+  <defs>
+    <linearGradient id="bg-stratumnavyoxfordbuttondown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-stratumnavyoxfordbuttondown" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+    
+        <pattern id="pat-stratumnavyoxfordbuttondown" width="8" height="8" patternUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="4" height="4" fill="#445A7A" opacity="0.12"/>
+          <rect x="4" y="4" width="4" height="4" fill="#445A7A" opacity="0.12"/>
+        </pattern>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-stratumnavyoxfordbuttondown)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-stratumnavyoxfordbuttondown)">
+    
+        <g transform="translate(100,82)">
+          <path d="M135 28 L92 14 L32 62 L58 108 L90 88 L90 342 L310 342 L310 88 L342 108 L368 62 L308 14 L265 28 C250 56 150 56 135 28 Z" fill="#24344D" stroke="#111216" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M135 28 L92 14 L32 62 L58 108 L90 88 L90 342 L310 342 L310 88 L342 108 L368 62 L308 14 L265 28 C250 56 150 56 135 28 Z" fill="url(#pat-stratumnavyoxfordbuttondown)"/>
+          <!-- Collar -->
+          <path d="M135 28 L175 68 L200 44 L225 68 L265 28" fill="none" stroke="#111216" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Placket -->
+          <line x1="200" y1="46" x2="200" y2="342" stroke="#111216" stroke-width="2" opacity="0.55"/>
+          <circle cx="200" cy="100" r="3" fill="#445A7A" opacity="0.8"/>
+          <circle cx="200" cy="148" r="3" fill="#445A7A" opacity="0.8"/>
+          <circle cx="200" cy="196" r="3" fill="#445A7A" opacity="0.8"/>
+          <circle cx="200" cy="244" r="3" fill="#445A7A" opacity="0.8"/>
+          <circle cx="200" cy="292" r="3" fill="#445A7A" opacity="0.8"/>
+          <!-- Pocket -->
+          <path d="M235 128 H282 V168 C282 174 274 180 258.5 180 C243 180 235 174 235 168 Z" fill="none" stroke="#111216" stroke-width="1.5" opacity="0.45"/>
+          <!-- Sleeve cuffs -->
+          <line x1="40" y1="74" x2="66" y2="102" stroke="#111216" stroke-width="1.5" opacity="0.35"/>
+          <line x1="360" y1="74" x2="334" y2="102" stroke="#111216" stroke-width="1.5" opacity="0.35"/>
+        </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">STRATUM CO.</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Deep Navy · Textured</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Warm tan structured laptop tote bag by Verve Studio">
+  <defs>
+    <linearGradient id="bg-vervetanstructuredtote" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-vervetanstructuredtote" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+    
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-vervetanstructuredtote)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-vervetanstructuredtote)">
+    
+        <g transform="translate(115,96)">
+          <path d="M126 112 C126 42 244 42 244 112" fill="none" stroke="#7A4E2C" stroke-width="16" stroke-linecap="round"/>
+          <path d="M64 112 H306 L326 336 C326 350 314 362 298 362 H72 C56 362 44 350 44 336 Z" fill="#B07A50" stroke="#8A8479" stroke-width="2.5" stroke-linejoin="round"/>
+          
+          <path d="M60 156 H310" stroke="#7A4E2C" stroke-width="3" opacity="0.55"/>
+          <rect x="165" y="140" width="40" height="32" rx="6" fill="#7A4E2C" stroke="#8A8479" stroke-width="1.5"/>
+          <circle cx="185" cy="156" r="4" fill="#F5F3EE"/>
+        </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">VERVE STUDIO</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Warm Tan · Solid</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Champagne gold zari border festive stole by IndiLoom">
+  <defs>
+    <linearGradient id="bg-indiloomgoldbrocadestole" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-indiloomgoldbrocadestole" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+    
+        <pattern id="pat-indiloomgoldbrocadestole" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M12 4L14 12L12 20L10 12Z" fill="#A88A40" opacity="0.32"/>
+          <circle cx="12" cy="12" r="1.8" fill="#A88A40" opacity="0.5"/>
+        </pattern>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-indiloomgoldbrocadestole)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-indiloomgoldbrocadestole)">
+    
+        <g transform="translate(115,96)">
+          <path d="M90 36 H276 L296 318 L228 292 L182 328 L128 296 L70 318 Z" fill="#DFC88E" stroke="#8A8479" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M90 36 H276 L296 318 L228 292 L182 328 L128 296 L70 318 Z" fill="url(#pat-indiloomgoldbrocadestole)"/>
+          <path d="M96 54 H270 M80 288 H286" stroke="#A88A40" stroke-width="5" opacity="0.75"/>
+          <rect x="115" y="110" width="136" height="115" rx="10" fill="none" stroke="#A88A40" stroke-width="2" stroke-dasharray="6 5" opacity="0.65"/>
+        </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">INDILOOM</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Champagne Gold · Embroidered</text>
+</svg>

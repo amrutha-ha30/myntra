@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Ivory draped satin blouse for women by Kora Thread">
+  <defs>
+    <linearGradient id="bg-womenkoraivorysatinblouse" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-womenkoraivorysatinblouse" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-womenkoraivorysatinblouse)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-womenkoraivorysatinblouse)">
+    <g transform="translate(100,98)">
+        <path d="M146 22 L86 28 L24 102 L68 142 L98 112 L98 326 L302 326 L302 112 L332 142 L376 102 L314 28 L254 22 L200 62 Z" fill="#F5F0E6" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M146 22 L200 72 L254 22" fill="none" stroke="#D6CBB8" stroke-width="4" opacity="0.8"/>
+        <line x1="200" y1="72" x2="200" y2="326" stroke="#1A1A1A" stroke-width="2" opacity="0.28"/>
+      </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">KORA THREAD</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Ivory · Solid</text>
+</svg>

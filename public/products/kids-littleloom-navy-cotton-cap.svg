@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Kids navy adjustable cotton sun cap by LittleLoom">
+  <defs>
+    <linearGradient id="bg-kidslittleloomnavycottoncap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-kidslittleloomnavycottoncap" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-kidslittleloomnavycottoncap)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-kidslittleloomnavycottoncap)">
+    <g transform="translate(100,190)">
+        <path d="M74 176 C74 78 326 78 326 176 Z" fill="#2A3B54" stroke="#1A1A1A" stroke-width="2.5"/>
+        <path d="M52 174 L348 174 C368 186 352 214 310 214 L120 214 C72 214 42 192 52 174 Z" fill="#607796" stroke="#1A1A1A" stroke-width="2.5"/>
+      </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">LITTLELOOM</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Navy Blue · Solid</text>
+</svg>

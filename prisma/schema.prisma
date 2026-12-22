@@ -1,0 +1,557 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum PreferredFit {
+  SLIM
+  REGULAR
+  RELAXED
+}
+
+enum Audience {
+  MEN
+  WOMEN
+  KIDS
+  UNISEX
+}
+
+enum ProductCategory {
+  TOP
+  BOTTOM
+  FOOTWEAR
+  ACCESSORY
+}
+
+enum Occasion {
+  CASUAL
+  ETHNIC
+  PARTY
+  OFFICE
+}
+
+enum ColorFamily {
+  NEUTRAL
+  WHITE_CREAM
+  BLACK_CHARCOAL
+  BLUE_NAVY
+  EARTH_BROWN
+  GREEN_OLIVE
+  PINK_MAROON
+  FESTIVE_GOLD
+  PASTEL
+}
+
+enum Pattern {
+  SOLID
+  STRIPE
+  CHECK
+  PRINT
+  TEXTURED
+  EMBROIDERED
+}
+
+enum Formality {
+  CASUAL
+  SMART_CASUAL
+  FORMAL
+  FESTIVE
+}
+
+enum GarmentCut {
+  SLIM
+  REGULAR
+  RELAXED
+  TAILORED
+  STANDARD
+}
+
+enum StretchLevel {
+  NONE
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum SizeSystem {
+  APPAREL_ALPHA
+  FOOTWEAR_UK
+  ONE_SIZE
+}
+
+enum ThirdSlotType {
+  FOOTWEAR
+  ACCESSORY
+}
+
+enum OutfitSlot {
+  TOP
+  BOTTOM
+  THIRD
+}
+
+enum OrderStatus {
+  CONFIRMED_MOCK
+  CANCELLED_MOCK
+}
+
+enum FitOutcome {
+  JUST_RIGHT
+  TOO_TIGHT
+  TOO_LOOSE
+  TOO_SHORT
+  TOO_LONG
+  NOT_TRIED
+}
+
+enum ReturnReason {
+  SIZE
+  STYLE
+  QUALITY
+  OTHER
+}
+
+model User {
+  id            String    @id
+  name          String
+  email         String    @unique
+  emailVerified Boolean   @default(false)
+  image         String?
+  role          Role      @default(CUSTOMER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  sessions         Session[]
+  accounts         Account[]
+  fitProfile       FitProfile?
+  outfits          Outfit[]
+  outfitSaves      OutfitSave[]
+  cart             Cart?
+  orders           Order[]
+  checkoutAttempts CheckoutAttempt[]
+  fitFeedbacks     FitFeedback[]
+  hostedSquadRooms SquadRoom[]
+  squadMemberships SquadParticipant[]
+
+  @@map("user")
+}
+
+model Session {
+  id        String   @id
+  expiresAt DateTime
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  ipAddress String?
+  userAgent String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String    @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model FitProfile {
+  id            String       @id @default(cuid())
+  userId        String       @unique
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  heightCm      Float?
+  weightKg      Float?
+  preferredFit  PreferredFit @default(REGULAR)
+  audience      Audience     @default(MEN)
+  chestCm       Float?
+  waistCm       Float?
+  hipCm         Float?
+  usualShoeSize Float?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@map("fit_profile")
+}
+
+model SizeChart {
+  id              String          @id @default(cuid())
+  code            String          @unique
+  name            String
+  brand           String
+  category        ProductCategory
+  audience        Audience        @default(UNISEX)
+  sizeSystem      SizeSystem
+  isSyntheticDemo Boolean         @default(true)
+  notes           String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  rows     SizeChartRow[]
+  products Product[]
+
+  @@index([category, sizeSystem])
+  @@map("size_chart")
+}
+
+model SizeChartRow {
+  id                String    @id @default(cuid())
+  sizeChartId       String
+  sizeChart         SizeChart @relation(fields: [sizeChartId], references: [id], onDelete: Cascade)
+  sizeLabel         String
+  sortOrder         Int
+  garmentChestCm    Float?
+  garmentShoulderCm Float?
+  garmentLengthCm   Float?
+  garmentWaistCm    Float?
+  garmentHipCm      Float?
+  garmentInseamCm   Float?
+  shoeSizeUk        Float?
+  footLengthCm      Float?
+  refHeightCm       Float?
+  refWeightKg       Float?
+
+  @@unique([sizeChartId, sizeLabel])
+  @@index([sizeChartId, sortOrder])
+  @@map("size_chart_row")
+}
+
+model Product {
+  id                  String          @id @default(cuid())
+  slug                String          @unique
+  name                String
+  brand               String
+  description         String
+  category            ProductCategory
+  audience            Audience        @default(UNISEX)
+  occasions           Occasion[]
+  pricePaise          Int
+  compareAtPricePaise Int?
+  images              String[]
+  imageAlt            String
+  primaryColor        String
+  colorFamily         ColorFamily
+  pattern             Pattern
+  formality           Formality
+  cut                 GarmentCut
+  fabric              String
+  stretchLevel        StretchLevel    @default(NONE)
+  sizeChartId         String?
+  sizeChart           SizeChart?      @relation(fields: [sizeChartId], references: [id], onDelete: SetNull)
+  isActive            Boolean         @default(true)
+  isFeatured          Boolean         @default(false)
+  demoScenarioTag     String?
+  sortRank            Int             @default(100)
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+
+  variants         ProductVariant[]
+  outfitItems      OutfitItem[]
+  orderItems       OrderItem[]
+  squadOutfitItems SquadOutfitItem[]
+
+  @@index([category, isActive])
+  @@index([audience, isActive])
+  @@index([audience, category, isActive])
+  @@index([pricePaise])
+  @@index([isActive, sortRank])
+  @@index([createdAt])
+  @@index([isFeatured, isActive])
+  @@map("product")
+}
+
+model ProductVariant {
+  id            String   @id @default(cuid())
+  productId     String
+  product       Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sizeLabel     String
+  stockQuantity Int
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  outfitItems      OutfitItem[]
+  cartItems        CartItem[]
+  orderItems       OrderItem[]
+  squadOutfitItems SquadOutfitItem[]
+
+  @@unique([productId, sizeLabel])
+  @@index([sizeLabel, isActive, stockQuantity])
+  @@index([productId, isActive])
+  @@map("product_variant")
+}
+
+model Outfit {
+  id             String        @id @default(cuid())
+  ownerId        String
+  owner          User          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  title          String
+  audience       Audience      @default(MEN)
+  occasion       Occasion
+  budgetPaise    Int
+  thirdSlotType  ThirdSlotType @default(FOOTWEAR)
+  sharingEnabled Boolean       @default(false)
+  shareToken     String?       @unique
+  styleNotes     String[]      @default([])
+  isSeedData     Boolean       @default(false)
+  deletedAt      DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  items OutfitItem[]
+  saves OutfitSave[]
+
+  @@index([ownerId, deletedAt])
+  @@index([sharingEnabled, deletedAt])
+  @@map("outfit")
+}
+
+model OutfitItem {
+  id                String          @id @default(cuid())
+  outfitId          String
+  outfit            Outfit          @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+  slot              OutfitSlot
+  productId         String
+  product           Product         @relation(fields: [productId], references: [id], onDelete: Restrict)
+  selectedVariantId String?
+  selectedVariant   ProductVariant? @relation(fields: [selectedVariantId], references: [id], onDelete: SetNull)
+  isLocked          Boolean         @default(false)
+
+  @@unique([outfitId, slot])
+  @@index([productId])
+  @@map("outfit_item")
+}
+
+model OutfitSave {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  outfitId  String
+  outfit    Outfit   @relation(fields: [outfitId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, outfitId])
+  @@index([outfitId])
+  @@index([userId, createdAt])
+  @@map("outfit_save")
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  userId    String     @unique
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  version   Int        @default(1)
+  updatedAt DateTime   @updatedAt
+  items     CartItem[]
+
+  @@map("cart")
+}
+
+model CartItem {
+  id        String         @id @default(cuid())
+  cartId    String
+  cart      Cart           @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  quantity  Int
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@unique([cartId, variantId])
+  @@index([cartId])
+  @@map("cart_item")
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  orderNumber   String      @unique
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  status        OrderStatus @default(CONFIRMED_MOCK)
+  subtotalPaise Int
+  shippingPaise Int         @default(0)
+  totalPaise    Int
+  currency      String      @default("INR")
+  isMock        Boolean     @default(true)
+  isSeedData    Boolean     @default(false)
+  shippingName  String?
+  shippingCity  String?
+  shippingNote  String?
+  createdAt     DateTime    @default(now())
+
+  items            OrderItem[]
+  checkoutAttempts CheckoutAttempt[]
+
+  @@index([userId, createdAt])
+  @@index([isSeedData, createdAt])
+  @@map("order")
+}
+
+model OrderItem {
+  id                     String          @id @default(cuid())
+  orderId                String
+  order                  Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId              String
+  product                Product         @relation(fields: [productId], references: [id], onDelete: Restrict)
+  variantId              String
+  variant                ProductVariant  @relation(fields: [variantId], references: [id], onDelete: Restrict)
+  productSlugSnapshot    String
+  productNameSnapshot    String
+  brandSnapshot          String
+  categorySnapshot       ProductCategory
+  audienceSnapshot       Audience        @default(UNISEX)
+  imageSnapshot          String
+  sizeSnapshot           String
+  unitPricePaiseSnapshot Int
+  quantity               Int
+  lineTotalPaiseSnapshot Int
+
+  feedback FitFeedback?
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_item")
+}
+
+model CheckoutAttempt {
+  id                 String   @id @default(cuid())
+  userId             String
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  idempotencyKey     String
+  requestFingerprint String
+  orderId            String?
+  order              Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  createdAt          DateTime @default(now())
+
+  @@unique([userId, idempotencyKey])
+  @@map("checkout_attempt")
+}
+
+model FitFeedback {
+  id           String        @id @default(cuid())
+  orderItemId  String        @unique
+  orderItem    OrderItem     @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fitOutcome   FitOutcome
+  wouldReturn  Boolean       @default(false)
+  returnReason ReturnReason?
+  comment      String?
+  isSeedData   Boolean       @default(false)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([fitOutcome, isSeedData])
+  @@index([isSeedData, createdAt])
+  @@map("fit_feedback")
+}
+
+enum SquadRoomStatus {
+  LOBBY
+  STYLED
+}
+
+model SquadRoom {
+  id           String          @id @default(cuid())
+  inviteCode   String          @unique
+  name         String
+  occasion     Occasion        @default(ETHNIC)
+  palette      ColorFamily[]
+  hostUserId   String
+  host         User            @relation(fields: [hostUserId], references: [id], onDelete: Cascade)
+  status       SquadRoomStatus @default(LOBBY)
+  harmonyScore Int?
+  version      Int             @default(1)
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+
+  participants SquadParticipant[]
+
+  @@index([hostUserId])
+  @@index([inviteCode])
+  @@map("squad_room")
+}
+
+model SquadParticipant {
+  id            String       @id @default(cuid())
+  roomId        String
+  room          SquadRoom    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  userId        String
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName   String
+  roleLabel     String
+  audience      Audience     @default(WOMEN)
+  budgetPaise   Int          @default(500000)
+  preferredFit  PreferredFit @default(REGULAR)
+  sizeLabel     String?
+  heightCm      Float?
+  weightKg      Float?
+  chestCm       Float?
+  waistCm       Float?
+  hipCm         Float?
+  usualShoeSize Float?
+  isHost        Boolean      @default(false)
+  joinedAt      DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  outfitItems SquadOutfitItem[]
+
+  @@unique([roomId, userId])
+  @@index([roomId])
+  @@map("squad_participant")
+}
+
+model SquadOutfitItem {
+  id            String           @id @default(cuid())
+  participantId String
+  participant   SquadParticipant @relation(fields: [participantId], references: [id], onDelete: Cascade)
+  slot          OutfitSlot
+  productId     String
+  product       Product          @relation(fields: [productId], references: [id], onDelete: Restrict)
+  variantId     String?
+  variant       ProductVariant?  @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  isLocked      Boolean          @default(false)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@unique([participantId, slot])
+  @@index([productId])
+  @@map("squad_outfit_item")
+}

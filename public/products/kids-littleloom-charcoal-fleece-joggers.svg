@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Kids charcoal cotton joggers by LittleLoom">
+  <defs>
+    <linearGradient id="bg-kidslittleloomcharcoalfleecejoggers" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-kidslittleloomcharcoalfleecejoggers" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-kidslittleloomcharcoalfleecejoggers)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-kidslittleloomcharcoalfleecejoggers)">
+    <g transform="translate(115,88)">
+        <path d="M94 24 L276 24 L298 358 L216 358 L185 162 L154 358 L72 358 Z" fill="#3C4047" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="94" y="24" width="182" height="26" fill="#69707B" opacity="0.35"/>
+        <line x1="185" y1="50" x2="185" y2="162" stroke="#1A1A1A" stroke-width="2" opacity="0.25"/>
+      </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">LITTLELOOM</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Charcoal · Solid</text>
+</svg>

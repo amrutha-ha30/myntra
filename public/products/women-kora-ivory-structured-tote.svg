@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Ivory structured workday tote bag for women by Kora Thread">
+  <defs>
+    <linearGradient id="bg-womenkoraivorystructuredtote" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-womenkoraivorystructuredtote" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-womenkoraivorystructuredtote)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-womenkoraivorystructuredtote)">
+    <g transform="translate(115,135)">
+        <path d="M126 112 C126 42 244 42 244 112" fill="none" stroke="#8B7D6B" stroke-width="12" stroke-linecap="round"/>
+        <rect x="62" y="108" width="246" height="230" rx="22" fill="#EBE4D8" stroke="#1A1A1A" stroke-width="2.5"/>
+        <rect x="94" y="148" width="182" height="8" rx="4" fill="#8B7D6B" opacity="0.45"/>
+      </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">KORA THREAD</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Ivory Beige · Solid</text>
+</svg>

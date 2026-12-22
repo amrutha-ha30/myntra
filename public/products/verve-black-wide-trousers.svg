@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Jet black tailored wide-leg trousers by Verve Studio">
+  <defs>
+    <linearGradient id="bg-verveblackwidetrousers" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-verveblackwidetrousers" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+    
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-verveblackwidetrousers)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-verveblackwidetrousers)">
+    
+        <g transform="translate(100,68)">
+          <path d="M108 20 H292 L304 388 H216 L200 135 L184 388 H96 Z" fill="#1E1F22" stroke="#111216" stroke-width="2.5" stroke-linejoin="round"/>
+          
+          <!-- Waistband -->
+          <path d="M108 50 H292" stroke="#111216" stroke-width="2" opacity="0.5"/>
+          <rect x="132" y="24" width="8" height="22" rx="2" fill="#111216" opacity="0.35"/>
+          <rect x="196" y="24" width="8" height="22" rx="2" fill="#111216" opacity="0.35"/>
+          <rect x="260" y="24" width="8" height="22" rx="2" fill="#111216" opacity="0.35"/>
+          <circle cx="200" cy="35" r="4" fill="#3B3E45"/>
+          <!-- Pleats / crease lines -->
+          <line x1="146" y1="70" x2="140" y2="375" stroke="#111216" stroke-width="1.3" opacity="0.22"/>
+          <line x1="254" y1="70" x2="260" y2="375" stroke="#111216" stroke-width="1.3" opacity="0.22"/>
+          <!-- Side pocket slashes -->
+          <path d="M108 62 Q132 82 126 112" fill="none" stroke="#111216" stroke-width="1.8" opacity="0.45"/>
+          <path d="M292 62 Q268 82 274 112" fill="none" stroke="#111216" stroke-width="1.8" opacity="0.45"/>
+        </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">VERVE STUDIO</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Jet Black · Solid</text>
+</svg>

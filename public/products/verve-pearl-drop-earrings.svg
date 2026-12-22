@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Minimal pearl drop earrings by Verve Studio">
+  <defs>
+    <linearGradient id="bg-vervepearldropearrings" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-vervepearldropearrings" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+    
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-vervepearldropearrings)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-vervepearldropearrings)">
+    
+        <g transform="translate(150,90)">
+          <rect x="115" y="18" width="70" height="115" rx="8" fill="#C9A86A" stroke="#8A8479" stroke-width="2"/>
+          <rect x="115" y="230" width="70" height="115" rx="8" fill="#C9A86A" stroke="#8A8479" stroke-width="2"/>
+          <circle cx="150" cy="182" r="82" fill="#F5F1E9" stroke="#8A8479" stroke-width="5"/>
+          <circle cx="150" cy="182" r="68" fill="#FFFFFF" opacity="0.92" stroke="#8A8479" stroke-width="1.5"/>
+          <line x1="150" y1="182" x2="150" y2="132" stroke="#1E1F24" stroke-width="4" stroke-linecap="round"/>
+          <line x1="150" y1="182" x2="192" y2="196" stroke="#1E1F24" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="150" cy="182" r="5" fill="#FF3F6C"/>
+          <rect x="231" y="172" width="12" height="20" rx="3" fill="#8A8479"/>
+        </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">VERVE STUDIO</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Pearl Ivory · Solid</text>
+</svg>

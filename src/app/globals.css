@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--ft-bg);
+  --color-surface: var(--ft-surface);
+  --color-surface-muted: var(--ft-surface-muted);
+  --color-foreground: var(--ft-ink);
+  --color-muted: var(--ft-ink-muted);
+  --color-subtle: var(--ft-ink-subtle);
+  --color-border: var(--ft-border);
+  --color-border-strong: var(--ft-border-strong);
+  --color-brand: var(--ft-brand);
+  --color-brand-hover: var(--ft-brand-hover);
+  --color-brand-soft: var(--ft-brand-soft);
+  --color-success: var(--ft-success);
+  --color-success-soft: var(--ft-success-soft);
+  --color-warning: var(--ft-warning);
+  --color-warning-soft: var(--ft-warning-soft);
+  --color-danger: var(--ft-danger);
+  --color-danger-soft: var(--ft-danger-soft);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+}
+
+:root {
+  --ft-bg: #faf9f7;
+  --ft-surface: #ffffff;
+  --ft-surface-muted: #f3f0ec;
+  --ft-ink: #1e1d1b;
+  --ft-ink-muted: #57534e;
+  --ft-ink-subtle: #66605a;
+  --ft-border: #e6e1da;
+  --ft-border-strong: #cfc7bc;
+
+  /* Restrained fashion-forward pink accent */
+  --ft-brand: #d93864;
+  --ft-brand-hover: #be2b53;
+  --ft-brand-soft: #fdf1f4;
+
+  /* Semantic status palette */
+  --ft-success: #166534;
+  --ft-success-soft: #ecfdf3;
+  --ft-warning: #9a3412;
+  --ft-warning-soft: #fff7ed;
+  --ft-danger: #b91c1c;
+  --ft-danger-soft: #fef2f2;
+}
+
+html,
+body {
+  background-color: var(--ft-bg);
+  color: var(--ft-ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ft-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.ft-card {
+  background: var(--ft-surface);
+  border: 1px solid var(--ft-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(24, 22, 19, 0.04);
+}

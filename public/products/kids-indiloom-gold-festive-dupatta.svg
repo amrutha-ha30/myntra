@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Kids gold border mini festive stole by IndiLoom">
+  <defs>
+    <linearGradient id="bg-kidsindiloomgoldfestivedupatta" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-kidsindiloomgoldfestivedupatta" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-kidsindiloomgoldfestivedupatta)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-kidsindiloomgoldfestivedupatta)">
+    <g transform="translate(120,104)">
+        <path d="M90 40 C150 20 210 20 270 40 L292 340 L212 340 L180 180 L148 340 L68 340 Z" fill="#D8B66C" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>
+        <line x1="84" y1="316" x2="148" y2="316" stroke="#8C6D2E" stroke-width="6"/>
+        <line x1="212" y1="316" x2="276" y2="316" stroke="#8C6D2E" stroke-width="6"/>
+      </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">INDILOOM</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Festive Gold · Textured</text>
+</svg>

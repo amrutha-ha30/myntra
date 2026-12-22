@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Classic tortoise acetate sunglasses by Stratum Co.">
+  <defs>
+    <linearGradient id="bg-stratumtortoisesunglasses" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-stratumtortoisesunglasses" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+    
+        <pattern id="pat-stratumtortoisesunglasses" width="8" height="8" patternUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="4" height="4" fill="#2B1E16" opacity="0.12"/>
+          <rect x="4" y="4" width="4" height="4" fill="#2B1E16" opacity="0.12"/>
+        </pattern>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-stratumtortoisesunglasses)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-stratumtortoisesunglasses)">
+    
+        <g transform="translate(90,185)">
+          <path d="M40 50 Q42 18 110 18 Q182 18 184 52 Q184 114 114 114 Q42 114 40 50 Z" fill="#6B442A" fill-opacity="0.78" stroke="#111216" stroke-width="10"/>
+          <path d="M236 50 Q238 18 306 18 Q378 18 380 52 Q380 114 310 114 Q238 114 236 50 Z" fill="#6B442A" fill-opacity="0.78" stroke="#111216" stroke-width="10"/>
+          <path d="M182 44 Q210 26 238 44" fill="none" stroke="#111216" stroke-width="10" stroke-linecap="round"/>
+          <path d="M64 38 L108 82" stroke="#FFFFFF" stroke-width="6" opacity="0.28" stroke-linecap="round"/>
+          <path d="M262 38 L306 82" stroke="#FFFFFF" stroke-width="6" opacity="0.28" stroke-linecap="round"/>
+        </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">STRATUM CO.</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Tortoise Brown · Textured</text>
+</svg>

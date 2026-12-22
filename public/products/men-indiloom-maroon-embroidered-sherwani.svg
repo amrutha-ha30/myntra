@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Maroon zari embroidered bandhgala sherwani for men by IndiLoom">
+  <defs>
+    <linearGradient id="bg-menindiloommaroonembroideredsherwani" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-menindiloommaroonembroideredsherwani" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-menindiloommaroonembroideredsherwani)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-menindiloommaroonembroideredsherwani)">
+    <g transform="translate(100,82)">
+        <path d="M152 20 L92 30 L34 104 L74 140 L102 114 L92 372 L308 372 L298 114 L326 140 L366 104 L308 30 L248 20 C232 48 168 48 152 20 Z" fill="#6F1D2C" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M184 44 L216 44 L216 142 L184 142 Z" fill="#D1AD54" opacity="0.65"/>
+        <line x1="200" y1="44" x2="200" y2="164" stroke="#D1AD54" stroke-width="3"/>
+      </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">INDILOOM</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Royal Maroon · Embroidered</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Navy canvas slip-on sneakers by Stride Studio">
+  <defs>
+    <linearGradient id="bg-stridenavycanvasslipons" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-stridenavycanvasslipons" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+    
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-stridenavycanvasslipons)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-stridenavycanvasslipons)">
+    
+        <g transform="translate(82,165)">
+          <path d="M62 120 L108 66 C132 90 176 92 216 62 L248 92 C292 106 346 110 374 134 C386 144 388 164 374 176 H66 C48 176 46 144 62 120 Z" fill="#2D3F5C" stroke="#111216" stroke-width="2.5" stroke-linejoin="round"/>
+          
+          <!-- Sole -->
+          <path d="M58 176 H380 C384 188 378 198 366 198 H68 C54 198 50 186 58 176 Z" fill="#EAE7E1" opacity="0.85" stroke="#111216" stroke-width="1.8"/>
+          <!-- Stitching & detail -->
+          <path d="M126 118 Q186 140 250 106" fill="none" stroke="#EAE7E1" stroke-width="2.5" opacity="0.7"/>
+          <path d="M66 158 H372" stroke="#111216" stroke-width="1.5" opacity="0.25"/>
+        </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">STRIDE STUDIO</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Navy · Solid</text>
+</svg>

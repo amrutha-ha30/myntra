@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="Kids gold soft-sole festive juttis by IndiLoom">
+  <defs>
+    <linearGradient id="bg-kidsindiloomgoldminijuttis" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF8F5"/>
+      <stop offset="100%" stop-color="#EFECE6"/>
+    </linearGradient>
+    <filter id="sh-kidsindiloomgoldminijuttis" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#1A1A1A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="600" height="720" fill="url(#bg-kidsindiloomgoldminijuttis)"/>
+  <ellipse cx="300" cy="548" rx="165" ry="22" fill="#000000" opacity="0.06"/>
+  <g filter="url(#sh-kidsindiloomgoldminijuttis)">
+    <g transform="translate(80,210)">
+        <path d="M52 138 L86 64 C112 72 146 68 176 48 L228 96 C268 122 332 128 374 144 C394 152 396 178 376 184 L54 184 C38 184 36 156 52 138 Z" fill="#CFA95A" stroke="#1A1A1A" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M48 166 L386 166 L382 184 L52 184 Z" fill="#8C6D2E" opacity="0.85"/>
+      </g>
+  </g>
+  <text x="36" y="646" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" letter-spacing="1.4" fill="#6F6A63">INDILOOM</text>
+  <text x="36" y="676" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500" fill="#232220">Festive Gold · Embroidered</text>
+</svg>
