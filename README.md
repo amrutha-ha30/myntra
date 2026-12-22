@@ -1,260 +1,249 @@
-# FitTogether — Smart Outfit Builder and Size-Confidence Storefront
+# FitTogether
 
-FitTogether is a Myntra-inspired hackathon storefront built to solve two connected fashion-shopping problems in a single reliable journey:
+**A budget-aware outfit builder, honest size advisor, and virtual try-on storefront.**
 
-1. Combining individual items into a complete outfit within a target budget.
-2. Choosing the right size with clarity via a rule-based Size and Fit Advisor backed by garment measurements and honest prototype confidence scores.
+Online fashion shopping usually breaks down at two moments: figuring out what actually pairs well together within a budget, and guessing whether a Medium will pull across your shoulders once it arrives.
 
-Demo statement:
+FitTogether puts that whole loop into one storefront. You can lock a shirt you like, remix matching trousers and finishing pieces under a target budget, inspect measurement-backed size advice without inflated accuracy claims, preview outfits with FitVision AI, share the look via a public link, and walk all the way through mock checkout and post-delivery fit feedback.
 
-> I need an office outfit under 2500 rupees. I like this shirt, so keep it and find matching pieces within my budget. Explain the recommended sizes. Let me save, share, and purchase the outfit.
+> **The core demo scenario:** "I need an office outfit under INR 2,500. I like this shirt, so keep it and find matching pieces within my budget. Explain the recommended sizes. Let me save, share, and purchase the outfit."
 
-Built in 24 hours with zero AI dependencies. Deterministic Lock and Remix outfit engine plus a transparent, capped-confidence fit heuristic that judges can verify live.
+---
 
-## Screenshots
+## Inside the App
 
-Virtual try-on model preview featured in the demo flow:
+All screenshots below come straight from running the Next.js app locally against PostgreSQL.
 
-![Virtual try-on model preview](public/demo/virtual-tryon-model.png)
+### Storefront Home
 
-Product catalog imagery rendered server-side with SVGs:
+The landing page drops you right into the main demo flow: one click opens the outfit builder for an Office look under INR 2,500 with Kora Thread's Crisp White Poplin Shirt already locked in, alongside occasion entry points and featured shared looks.
 
-![Kora Crisp White Poplin Office Shirt](public/products/kora-crisp-white-poplin-shirt.svg)
-![Indiloom Ivory Embroidered Kurta](public/products/indiloom-ivory-embroidered-kurta.svg)
-![Stratum Navy Oxford Button Down](public/products/stratum-navy-oxford-button-down.svg)
+![FitTogether Storefront Home](https://raw.githubusercontent.com/aviralkaush-debug/myntra/assets/01-home-storefront.png)
 
-## Problem Statement
+### Catalog and Filters
 
-Online fashion shoppers frequently hesitate before purchasing—or end up returning orders—because they do not know which items pair well together or which size will actually fit them comfortably. Existing tools either require AI black boxes that cannot be explained to judges or lack a complete end-to-end flow from discovery to checkout.
+Catalog filtering runs against PostgreSQL on the server across category, occasion, active in-stock sizes, integer-paise price bounds, sort order, and debounced search. Filter state lives in the URL, so filtered views stay shareable and survive refreshes.
 
-FitTogether addresses both problems without any AI dependencies, keeping every recommendation explainable and verifiable during a live demo.
+![Interactive Catalog and Filters](https://raw.githubusercontent.com/aviralkaush-debug/myntra/assets/02-catalog-filters.png)
 
-## Hackathon Highlights
+### Lock and Remix Outfit Builder
 
-- Lock and Remix deterministic outfit builder: keep one item locked, swap the rest within budget, cycle through valid alternatives with rule-derived explanations.
-- Rule-based Size and Fit Advisor: measurement-based recommendations capped at 85 percent confidence, height/weight-only estimates capped at 55 percent, with honest out-of-range and out-of-stock handling.
-- Public shareable outfits: save looks, generate revocable share tokens, open shared outfits in incognito windows without exposing owner PII.
-- Transactional mock checkout: Serializable database transaction with idempotency keys, conditional atomic stock decrement, and immutable order-item snapshots.
-- Admin Store Insights: post-order fit feedback loop feeding an admin dashboard with demo/live data separation.
-- Mobile-first responsive interface: Tailwind CSS design system with filter drawer, active filter chips, size charts, and effortless commerce ergonomics from catalog to mock checkout.
+Outfits have three slots: Top, Bottom, and a Third Piece (Footwear or Accessory). Lock whatever you want to keep and click **Lock & Remix**. The engine checks hard constraints first, skips out-of-stock variants, ranks valid combinations by color-family harmony, formality spread, and pattern balance, and explains why each pairing works. If a budget cannot be met, it returns a clear conflict message and concrete suggestions rather than silently unlocking items or breaking your budget.
+
+![Lock and Remix Outfit Builder](https://raw.githubusercontent.com/aviralkaush-debug/myntra/assets/03-outfit-builder-remix.png)
+
+### Size and Fit Advisor
+
+We deliberately avoided black-box fit claims here. When you enter chest, waist, or hip measurements, the advisor compares them against the product's garment chart after applying cut/fit ease offsets and fabric-stretch tightness penalties, capping heuristic confidence at 85%. If you only provide height and weight, it falls back to a rough estimate capped at 55%. Out-of-stock sizes never distort the recommendation, and footwear requires an explicit UK shoe size instead of guessing from weight.
+
+![Product Detail and Size and Fit Advisor](https://raw.githubusercontent.com/aviralkaush-debug/myntra/assets/04-size-fit-advisor.png)
+
+### FitVision AI: Personalized Outfit Picks
+
+FitVision pairs optional body proportion ratios with your fit preference, occasion, budget, and preferred colors to rank three complete outfits pulled directly from in-stock database inventory.
+
+![FitVision AI Recommendations](https://raw.githubusercontent.com/aviralkaush-debug/myntra/assets/05-fitvision-recommendations.png)
+
+### FitVision AI: Virtual Try-On Studio
+
+Pose landmark detection (`@mediapipe/tasks-vision`) runs locally inside your browser so uploaded photos are never saved on our servers. From there, virtual try-on connects server-side to free Hugging Face ZeroGPU Spaces — `amna-mumtaz/fastfit` (`FastFit-MR-1024`) for multi-piece TOP + BOTTOM + FOOTWEAR outfits and `yisol/IDM-VTON` for quick upper-body previews (shown above generating a real try-on on the built-in demo model).
+
+![FitVision AI Virtual Try-On Studio](https://raw.githubusercontent.com/aviralkaush-debug/myntra/assets/06-fitvision-tryon.png)
+
+### Public Shareable Looks
+
+Saving a look lets you toggle a revocable `shareToken` link at `/looks/[shareToken]`. Anyone opening that link in an incognito window sees the pieces, style notes, and combined price — with the owner's email, fit profile, body measurements, and private sizes stripped out — and can click **Customize this look** to fork it into their own builder draft.
+
+![Public Shared Look View](https://raw.githubusercontent.com/aviralkaush-debug/myntra/assets/07-shared-look.png)
+
+### Store Insights Dashboard
+
+After a mock order, shoppers can submit item-level fit feedback (`JUST_RIGHT`, `TOO_TIGHT`, `TOO_LOOSE`, `TOO_SHORT`, `TOO_LONG`, or `NOT_TRIED`) and whether they would return it. Store Insights pulls those responses together with saved-outfit rankings, excludes `NOT_TRIED` from sizing-issue denominators, and includes an **Include demo data** toggle so judges can separate seeded history from live session feedback.
+
+![Admin Store Insights Dashboard](https://raw.githubusercontent.com/aviralkaush-debug/myntra/assets/08-store-insights.png)
+
+---
+
+## Architecture Highlights
+
+- **Pure domain engines separated from Next.js and DB code**: `src/server/domain/` holds framework-free logic for the Lock & Remix engine (`outfit-engine.ts`), Size & Fit Advisor (`fit-engine.ts`), and FitVision ranking (`fitvision-engine.ts`), keeping everything straightforward to unit-test.
+- **Server-authoritative pricing and stock**: All currency lives as integer paise (`pricePaise`). Unsaved drafts in `sessionStorage` only store product IDs, locks, occasion, and budget; prices and stock always rehydrate from PostgreSQL.
+- **Transactional mock checkout**: `/api/checkout` runs inside a Prisma `Serializable` transaction with a persistent `CheckoutAttempt` idempotency table, optimistic `expectedCartVersion` checks, and deterministic `variantId`-ordered conditional stock updates (`stockQuantity >= qty`) backed by a SQL `CHECK ("stockQuantity" >= 0)` constraint. Retrying a timed-out checkout returns the original order instead of double-decrementing stock.
+- **Demo Guest Mode vs strict auth**: By default, unauthenticated visitors fall back to a demo guest profile so judges can explore every page immediately. Setting `DISABLE_DEMO_GUEST_MODE="true"` enforces strict Better Auth cookie sessions and admin-only role gating on `/insights`.
+
+---
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|------------|
-| Framework | Next.js 16 App Router, TypeScript strict mode |
-| Styling and UI | Tailwind CSS 4, Radix/shadcn-style primitives, Lucide icons |
-| State and Forms | TanStack Query v5, Zod v4, React Hook Form |
-| Database | PostgreSQL 16 with Prisma 7.10.1 |
-| Authentication | Better Auth 1.7.31, cookie sessions, server-assigned CUSTOMER and ADMIN roles |
-| Testing | Vitest 5, Playwright 1.66 |
-| Deployment | Docker Compose, Vercel-ready |
+| Area | Stack |
+|------|-------|
+| App & UI | Next.js 16.5.3 (App Router, Turbopack), React 19.3.1, TypeScript 5.9, Tailwind CSS 4, Radix UI, Lucide Icons |
+| State & Forms | TanStack Query v5, React Hook Form, Zod v4 |
+| Database | PostgreSQL 16, Prisma 7.10.1 (`@prisma/adapter-pg`) |
+| Auth | Better Auth 1.7.31 (`@better-auth/prisma-adapter`) with DB-backed sessions and `CUSTOMER` / `ADMIN` roles |
+| Vision & Try-On | `@mediapipe/tasks-vision` (browser WASM/WebGL), `@gradio/client` (Hugging Face ZeroGPU) |
+| Tests & Infra | Vitest 5.1, Playwright 1.66, ESLint 9, Docker Compose, GitHub Actions |
 
-## Features
+---
 
-### Module A: Interactive Catalog and Filters
+## Project Layout
 
-- Server-side PostgreSQL filtering by category, occasion, min/max price in integer paise, in-stock size, and search query.
-- Sorting by recommended, price ascending, price descending, and newest.
-- Pagination with URL-synced state so filter results are shareable.
-- Debounced search with AbortController, active filter chips, and mobile filter drawer.
-- Product detail pages with variant availability and size charts.
-- Explicit size selection on every product.
-
-### Module B: Outfit Builder, Saved Looks, and Sharing
-
-- Three required slots: TOP, BOTTOM, and THIRD (FOOTWEAR or ACCESSORY).
-- Lock and Remix deterministic combination engine that keeps locked items fixed while cycling valid alternatives.
-- Conflict and no-match diagnostics with concrete suggestions when budget or stock constraints cannot be satisfied.
-- sessionStorage draft persistence rehydrated from server prices on return.
-- PostgreSQL persistence for saved outfits and bookmarks.
-- Idempotent bookmarking protected by unique user and outfit constraints.
-- Public read-only sharing with safe projections that exclude owner email, fit profile, body measurements, and private selected sizes.
-- Revocable share tokens generated fresh on re-enable.
-
-### Module C: Rule-Based Size and Fit Advisor
-
-- Measurement-based method using garment measurements plus ease offset and stretch penalty, capped at 85 percent confidence.
-- Height/weight-only synthetic reference fallback marked as a rough estimate, capped at 55 percent confidence.
-- Out-of-stock preservation: inventory never alters the size recommendation.
-- Adjacent-size ambiguity handling and out-of-range detection instead of forcing S or XL.
-- Explicit UK shoe sizes never inferred from weight.
-- One-size accessories return null confidence with no fabricated percentages.
-- Honest prototype confidence disclosure on every recommendation.
-
-### Module D: Cart, Mock Checkout, Fit Feedback, and Store Insights
-
-- PostgreSQL cart with atomic three-piece outfit add that rolls back completely if any item is invalid or out of stock.
-- Transactional mock checkout with conditional atomic stock decrement and DB-backed idempotency keys.
-- Serializable transaction prevents concurrent checkouts from driving stock below zero.
-- Immutable order-item snapshots preserving product name, brand, size, and unit price.
-- Simulated post-delivery fit feedback upserted per order item.
-- Admin-only Store Insights dashboard with demo/live data separation toggle.
-
-## Project Structure
-
-```
+```text
 FitTogether/
-├── src/app/              # Next.js App Router pages and API Route Handlers
-├── src/components/       # Reusable UI components (catalog, outfits, fit, cart, orders, insights)
-├── src/lib/              # Prisma client, Better Auth config, currency and API helpers
-├── src/server/domain/    # Pure domain engines (fit-engine, outfit-engine)
-├── src/server/services/  # Database-backed domain services
-├── prisma/               # Schema, migrations, seed script, demo reset
-├── tests/                # Unit, integration, and Playwright E2E tests
-├── docs/                 # Specification, API contracts, architecture decisions, demo script
-├── public/               # Static assets (product SVGs, demo imagery)
-├── .env.example          # Environment variable template
-├── package.json          # Dependencies and scripts
-└── README.md
+|-- .github/workflows/ci.yml        # CI: typecheck, lint, unit, migration+seed, integration, build
+|-- docs/
+|   |-- api.md                      # API envelope and endpoint reference
+|   |-- decisions.md                # Architecture and engine tradeoff notes
+|   |-- demo.md                     # 3-minute judge script
+|   |-- spec.md                     # Product requirements and acceptance checks
+|   `-- screenshots/                # Local screenshot captures
+|-- prisma/
+|   |-- migrations/                 # Committed PostgreSQL migrations
+|   |-- schema.prisma               # Users, products, size charts, outfits, cart, orders, feedback
+|   |-- seed-data.ts                # 6 size charts and 48 curated products across 8 brands
+|   |-- seed.ts                     # Idempotent, non-destructive seed script
+|   `-- reset-demo.ts               # Guarded local reset helper
+|-- public/
+|   |-- demo/virtual-tryon-model.png
+|   `-- products/*.svg              # Dependency-free garment vector artwork
+|-- scripts/
+|   `-- generate-product-images.mjs
+|-- src/
+|   |-- app/                        # Pages, error/loading boundaries, API route handlers
+|   |-- components/                 # Modular UI (auth, cart, catalog, fit, fitvision, insights, orders, outfits)
+|   |-- lib/                        # Auth, Prisma client, session, currency, rate limit, pose/try-on utils
+|   |-- schemas/                    # Shared Zod schemas
+|   `-- server/
+|       |-- domain/                 # Pure fit, outfit, and fitvision engines
+|       `-- services/               # Database services and ZeroGPU try-on orchestration
+|-- tests/
+|   |-- unit/                       # Pure engine & capability tests
+|   |-- integration/                # PostgreSQL transaction & constraint tests
+|   `-- e2e/                        # Playwright desktop and 360px mobile flows
+|-- docker-compose.yml
+`-- package.json
 ```
 
-## API Contracts
+---
 
-All endpoints use a consistent JSON envelope:
+## API Overview
 
-Success: `{ "data": { ... } }`
+Every endpoint uses the same JSON envelope: `{ "data": ... }` on success, or `{ "error": { "code", "message", "fieldErrors" } }` on failure.
 
-Error: `{ "error": { "code": "...", "message": "...", "fieldErrors": {} } }`
+| Route | Access | What it does |
+|-------|--------|--------------|
+| `GET/POST /api/auth/[...all]` | Public | Better Auth sign-up, sign-in, sign-out, and session |
+| `GET /api/me`, `PATCH /api/me/profile` | Auth | Current user, cart count, and fit profile updates |
+| `GET /api/products`, `GET /api/products/[id]` | Public | Catalog search/filtering and product detail with size charts |
+| `POST /api/fit/recommend` | Public | Size and fit recommendation with confidence score |
+| `POST /api/outfits/suggest` | Public (rate-limited) | Lock & Remix deterministic outfit suggestions |
+| `GET/POST /api/outfits`, `GET/PATCH/DELETE /api/outfits/[id]` | Auth | Saved outfits CRUD |
+| `POST/DELETE /api/outfits/[id]/save` | Auth | Idempotent lookbook bookmarking |
+| `POST/DELETE /api/outfits/[id]/share` | Auth (owner) | Create or revoke a public `shareToken` |
+| `GET /api/shared-outfits/[token]` | Public | Safe shared outfit view without owner PII or private sizes |
+| `GET /api/cart`, `POST/PATCH/DELETE /api/cart/items` | Auth | Persistent cart line items |
+| `POST /api/cart/outfit` | Auth | Atomic 3-piece outfit add to cart |
+| `POST /api/checkout` | Auth | Idempotent serializable mock checkout |
+| `GET /api/orders`, `GET /api/orders/[id]` | Auth | Order history and immutable order snapshots |
+| `PUT /api/order-items/[id]/feedback` | Auth (owner) | Submit or update item fit feedback |
+| `GET /api/insights` | Admin (or Demo Guest Mode) | Store insights aggregated from PostgreSQL |
+| `POST /api/fitvision/recommend` | Public | FitVision AI 3-piece outfit ranking |
+| `GET/POST /api/fitvision/tryon`, `POST /api/fitvision/tryon/outfit` | Public | Hugging Face ZeroGPU try-on status and image generation |
 
-Key endpoints:
+---
 
-- GET/POST /api/auth/[...all] — Better Auth sign-up, sign-in, sign-out, and session.
-- GET /api/me — Current user, role, saved fit profile, and cart item count.
-- GET /api/products — Public catalog with search, category, occasion, price range, size, sort, and pagination.
-- GET /api/products/[id] — Product detail with variants and size chart rows.
-- POST /api/fit/recommend — Public size and fit recommendation.
-- POST /api/outfits/suggest — Public rate-locked Lock and Remix suggestion.
-- GET/POST/PATCH/DELETE /api/outfits — Auth-protected outfit CRUD.
-- POST/DELETE /api/outfits/[id]/share — Share token generation and revocation.
-- GET /api/shared-outfits/[token] — Public read-only safe projection.
-- GET/POST/PATCH/DELETE /api/cart and /api/cart/items — Cart management.
-- POST /api/cart/outfit — Atomic three-piece outfit add.
-- POST /api/checkout — Transactional mock checkout with idempotency.
-- GET /api/orders and /api/orders/[id] — Order history and details.
-- PUT /api/order-items/[id]/feedback — Fit feedback upsert.
-- GET /api/insights — Admin-only store insights with demo/live toggle.
+## Running Locally
 
-## Local Setup
+You will need **Node.js 22+** and either **Docker Desktop** (for local PostgreSQL) or any PostgreSQL 16 instance (such as Neon).
 
-1. Install dependencies:
+1. Install packages:
 
-```bash
-npm install
-```
+   ```bash
+   npm install
+   ```
 
-2. Configure environment:
+2. Copy `.env.example` to `.env` and fill in your values:
 
-```bash
-cp .env.example .env
-```
+   ```bash
+   cp .env.example .env
+   ```
 
-Set `DATABASE_URL`, `TEST_DATABASE_URL`, and `BETTER_AUTH_SECRET` (at least 32 random characters). Optional demo account environment variables are also supported.
+   - `DATABASE_URL` and `TEST_DATABASE_URL` — PostgreSQL connection strings.
+   - `BETTER_AUTH_SECRET` — Any random string at least 32 characters long.
+   - `BETTER_AUTH_URL` / `NEXT_PUBLIC_APP_URL` — `http://localhost:3000` for local dev.
+   - `HF_TOKEN` *(optional)* — A free Hugging Face read token if you want higher daily ZeroGPU quota for FitVision try-on.
+   - `DISABLE_DEMO_GUEST_MODE` *(optional)* — Set to `"true"` to turn off automatic demo guest fallback and require explicit sign-in everywhere.
 
-3. Start PostgreSQL via Docker Compose or your own managed/local PostgreSQL instance:
+3. Start PostgreSQL (if using Docker):
 
-```bash
-npm run db:up
-```
+   ```bash
+   npm run db:up
+   ```
 
-Create two databases, `fittogether` and `fittogether_test`, if not using Docker.
+4. Run migrations and seed the catalog, size charts, demo outfits, and historical demo feedback:
 
-4. Apply committed migrations and seed demo data:
+   ```bash
+   npx prisma migrate deploy
+   npm run db:seed
+   ```
 
-```bash
-npx prisma migrate deploy
-npm run db:seed
-```
+   `npm run db:seed` is non-destructive and safe to re-run — it preserves live variant stock and any outfits, orders, or feedback you created.
 
-The seed script is repeatable and non-destructive. It will not overwrite live inventory or delete user-created outfits, orders, or feedback.
+5. Start the dev server:
 
-5. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-```bash
-npm run dev
-```
+   Visit `http://localhost:3000`.
 
-Open `http://localhost:3000`.
+---
 
-## Demo Accounts
+## Demo Accounts and 3-Minute Walkthrough
 
-Demo accounts are created by `npm run db:seed` using environment variables, never hardcoded as production secrets.
+Seeded accounts come from `.env` (`DEMO_CUSTOMER_*` and `DEMO_ADMIN_*`):
 
-| Role | Env Email Var | Env Password Var | Default Local Example |
-|------|---------------|------------------|-----------------------|
-| Customer | DEMO_CUSTOMER_EMAIL | DEMO_CUSTOMER_PASSWORD | customer@fittogether.demo / CustomerDemo!2026 |
-| Admin | DEMO_ADMIN_EMAIL | DEMO_ADMIN_PASSWORD | admin@fittogether.demo / AdminDemo!2026 |
+| Role | Email | Password |
+|------|-------|----------|
+| Customer | `customer@fittogether.demo` | `CustomerDemo!2026` |
+| Admin | `admin@fittogether.demo` | `AdminDemo!2026` |
 
-Change these in `.env` before sharing or deploying any environment. Roles are assigned strictly server-side.
+To walk through the full flow quickly:
 
-## 3-Minute Demo Script
+1. From `/`, click **Launch Office Demo in Builder** (`occasion=OFFICE`, `budget=2500`, shirt locked).
+2. Click **Complete My Look** / **Lock & Remix** to cycle valid outfits under budget. Drop the budget to `1000` to see the honest conflict diagnostic, then set it back to `2500`.
+3. Open **Check fit** on the shirt (or visit `/products/kora-crisp-white-poplin-shirt`), enter height `175`, weight `70`, fit `Regular`, chest `96`, and run **Calculate Fit Estimate**.
+4. Visit `/fitvision`, generate 3 personalized outfits, and test **Try On TOP Only** or **Generate Full Outfit Try-On** with the built-in demo model.
+5. Save the outfit, copy its share link, and open `/looks/[shareToken]` in an incognito window to verify private fields are hidden.
+6. Add the outfit to cart, complete mock checkout, submit `TOO_TIGHT` feedback with return intent on `/orders/[id]`, and toggle **Include demo data** on `/insights` to see the live record isolated from seeded history.
 
-Prerequisites: database migrated and seeded, app running at `http://localhost:3000`, and two browser windows or one normal plus one incognito window.
+---
 
-### 1. Storefront and Office Demo Entry
-
-Open the home page and click Launch Office Demo in Builder. The URL pre-loads occasion OFFICE, budget 2500, and locks the Kora Thread Crisp White Poplin Office Shirt at 799 rupees.
-
-### 2. Lock and Remix Within Budget
-
-Click Complete My Look or Lock and Remix. Show the combined total staying under 2500 rupees, the remaining budget badge, and the rule-derived explanations. Click Lock and Remix again to cycle to a distinct valid alternative while the locked shirt stays unchanged. Optionally lower the budget to 1000 to demonstrate the honest CONFLICT or NO_MATCH diagnostic with concrete suggestions, then restore to 2500.
-
-### 3. Size and Fit Advisor
-
-Click Check fit on the shirt. Enter height 175, weight 70, preferred fit Regular, and chest 96, then click Calculate Fit Estimate. Point out the measurement-based recommendation, the confidence score cap disclosure, and click Use Size. Show the Sky Pinstripe Shirt product page where recommended size M is out of stock, with the recommendation preserved honestly.
-
-### 4. Save and Public Share
-
-Click Save Look, signing in as the customer demo account if needed. Name it Office Demo Look and save to the lookbook. Click Share, copy the link, and open it in an incognito or guest browser window. Confirm no owner email, fit profile, or private sizes appear, then click Customize this look to create a personal draft without editing the owner's look.
-
-### 5. Cart, Mock Checkout, and Fit Feedback
-
-Back in the signed-in customer window, select sizes for all three pieces in the builder and click Add Look to Cart. Open the cart, proceed to Mock Checkout, and place the mock order. Click View Order and Submit Fit Feedback, then submit TOO_TIGHT with Would return set to Yes and reason SIZE on the shirt.
-
-### 6. Admin Store Insights
-
-Sign in as the admin demo account and open Store Insights. Toggle Include demo data off to isolate the brand-new live feedback record, then turn it back on to show combined historical and live counts.
-
-## Verification Commands
+## Scripts and Checks
 
 ```bash
 npm run typecheck         # prisma generate && tsc --noEmit
 npm run lint              # eslint
-npm run test:unit         # pure fit engine and outfit engine domain tests
-npm run test:integration  # DB constraint and flow tests using TEST_DATABASE_URL
-npm run build             # production build
-npm run test:e2e          # Playwright desktop and 360px mobile journeys
+npm run test:unit         # Vitest unit suites (fit, outfit, fitvision engines)
+npm run test:integration  # PostgreSQL transaction & constraint tests (uses TEST_DATABASE_URL)
+npm run build             # Next.js production build
+npm run test:e2e          # Playwright desktop & 360px mobile tests
 ```
 
-## Known Limitations
+---
 
-- Prototype fit model: ease values, reference height/weight profiles, and confidence coefficients are synthetic demonstration assumptions, not calibrated probabilities of fit.
-- Mock commerce: checkout collects no card details, charges free shipping, and simulates immediate post-delivery feedback without shipping carriers.
-- Process-local rate limiting uses an in-memory map suitable for single-instance demos; swap for Redis or Upstash in multi-instance production.
-- No AI features by design: no LLMs, embeddings, RAG, or automatic model retraining.
+## What Is Mocked / Current Limits
 
-## Documentation
-
-- Product Specification: docs/spec.md
-- API Contracts: docs/api.md
-- Architecture and Engineering Decisions: docs/decisions.md
-- 3-Minute Demo Script: docs/demo.md
-
-## Hackathon Pitch Talking Points
-
-Frontend and Interface: Responsive Next.js interface with Tailwind CSS, fluid interactions, and a customer-facing journey judges can test live. The Lock and Remix builder gives shoppers instant, budget-compliant outfit combinations without page reloads.
-
-Backend and APIs: Node.js route handlers, Python-compatible fit logic, PostgreSQL with Prisma, and sub-second database queries. REST endpoints with consistent JSON envelopes and cookie-authenticated mutations.
-
-AI and ML: By design, no black-box models. The fit advisor is rule-based with transparent, capped confidence scores so judges can verify every recommendation instead of trusting unexplained probabilities.
-
-UI and UX Product Design: Figma-informed design system with mobile filter drawer, active filter chips, size charts, and effortless commerce ergonomics from catalog to mock checkout.
-
-Cloud QA and Pitch: Docker Compose for PostgreSQL, Vitest and Playwright test suites, and a rehearsed three-minute demo script that walks judges through the full journey from discovery to checkout.
-
-## License
-
-This project is built for hackathon demonstration purposes.
+- **Prototype fit math**: Ease values, stretch multipliers, and reference height/weight tables are demonstration heuristics, not calibrated retail fit probabilities.
+- **Mock commerce**: Checkout records orders and decrements real DB inventory, but collects no card details, charges zero shipping, and unlocks feedback immediately without a real carrier.
+- **Upstream ZeroGPU queues**: FitVision virtual try-on depends on free public Hugging Face ZeroGPU Spaces (`amna-mumtaz/fastfit` and `yisol/IDM-VTON`), so generation speed and availability depend on upstream queue load and daily quotas.
+- **Single-instance rate limiting**: `/api/outfits/suggest` uses an in-memory map for rate limiting; multi-instance production hosting would swap that for Redis.
 
 ---
-Prepared for the Myntra Hackathon 2026
+
+## Local Documentation Files
+
+- `docs/spec.md` — Product specification
+- `docs/api.md` — API contracts
+- `docs/decisions.md` — Architecture decisions
+- `docs/demo.md` — 3-minute demo script
